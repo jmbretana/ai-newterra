@@ -28,7 +28,13 @@ decidirlo. El resto del texto es contexto para los mensajes de commit y las nove
 - Typecheck: `npx tsc --noEmit -p tsconfig.json`. La base es 0 errores fuera de `__tests__`.
 - Lint: `npm run lint`.
 - Si fallan por algo de estos cambios, corregirlo. Si el error ya existía, avisarlo y seguir.
-- **No correr Jest** (ni frontend ni backend): eso es solo con `/review-test`.
+
+## 2b. Tests (antes de cualquier commit)
+
+- Correr Jest en los submódulos que cambiaron: backend `NODE_ENV=test npx jest` en `src/backend`,
+  frontend `npx jest` en `src/frontend`.
+- **Si falla algún test, no commitear nada** (ni versión, ni tag, ni punteros): frenar y reportar qué
+  suites y tests fallaron. No arreglar ni editar tests por cuenta propia.
 
 ## 3. Armar la versión (DOCUMENTATION/12-RELEASES.md del frontend)
 

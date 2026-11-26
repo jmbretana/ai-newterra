@@ -17,9 +17,11 @@ decidirlo. El resto del texto es contexto para los mensajes de commit y las nove
 
 - Correr `git status --short` en `src/frontend`, `src/backend` y en la raíz (punteros de los submódulos).
 - Si no hay cambios ni commits sin versionar, avisarlo y terminar.
-- Leer los diffs. Si aparece algo que no sale de esta sesión (otra sesión edita en paralelo) o que
-  podría tener secretos (`.env`, credenciales, `settings.local.json`), **frenar y preguntar** antes de
-  incluirlo. No hacer `git add -A` sin haber mirado la lista.
+- Se commitean **todos** los archivos modificados y nuevos de los tres repos, también los que no
+  salen de esta sesión (otras sesiones editan en paralelo): no preguntar por eso.
+- Leer igual los diffs, para escribir los mensajes y las novedades. La única excepción son archivos
+  que podrían tener secretos (`.env`, credenciales, `settings.local.json`): esos se dejan afuera y se
+  avisa en el reporte.
 
 ## 2. Chequeos del frontend (si cambió)
 

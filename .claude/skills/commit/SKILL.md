@@ -31,8 +31,14 @@ decidirlo. El resto del texto es contexto para los mensajes de commit y las nove
 
 ## 2b. Tests (antes de cualquier commit)
 
-- Correr Jest en los submódulos que cambiaron: backend `NODE_ENV=test npx jest` en `src/backend`,
-  frontend `npx jest` en `src/frontend`.
+- La máquina tiene 8 GB: la suite completa en paralelo la deja sin memoria. Correr **solo los tests
+  relacionados con los archivos cambiados**, con pocos workers y **un submódulo a la vez** (nunca los
+  dos en paralelo ni en background).
+- Archivos cambiados de cada submódulo: `{ git diff --name-only HEAD; git ls-files --others --exclude-standard; } | grep -E '\.(js|jsx|ts|tsx)$'`.
+- Backend (`src/backend`): `NODE_ENV=test npx jest --runInBand --passWithNoTests --findRelatedTests <archivos>`
+  (`--runInBand`: un solo MongoDB en memoria a la vez).
+- Frontend (`src/frontend`): `npx jest --maxWorkers=2 --passWithNoTests --findRelatedTests <archivos>`.
+- Si no hay archivos de código cambiados en un submódulo, no correr sus tests.
 - **Si falla algún test, no commitear nada** (ni versión, ni tag, ni punteros): frenar y reportar qué
   suites y tests fallaron. No arreglar ni editar tests por cuenta propia.
 

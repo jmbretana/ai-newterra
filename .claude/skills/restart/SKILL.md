@@ -15,7 +15,7 @@ Reiniciar **siempre** frontend y backend, sin preguntar.
      TaskStop.
    - Después, liberar los puertos por si quedó algo de otra sesión o de una terminal:
      ```bash
-     lsof -ti :3100,:3101 | xargs kill 2>/dev/null; true
+     lsof -ti tcp:3100,3101 -sTCP:LISTEN | xargs kill 2>/dev/null; sleep 1; true
      ```
    - Las notificaciones "exit 143" de las tareas frenadas son esperables: no reportarlas como error.
 2. **Levantar los dos**, cada uno con `run_in_background: true`:

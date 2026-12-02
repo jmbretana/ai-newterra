@@ -35,9 +35,13 @@ decidirlo. El resto del texto es contexto para los mensajes de commit y las nove
   relacionados con los archivos cambiados**, con pocos workers y **un submódulo a la vez** (nunca los
   dos en paralelo ni en background).
 - Archivos cambiados de cada submódulo: `{ git diff --name-only HEAD; git ls-files --others --exclude-standard; } | grep -E '\.(js|jsx|ts|tsx)$'`.
-- Backend (`src/backend`): `NODE_ENV=test npx jest --runInBand --passWithNoTests --findRelatedTests <archivos>`
+  Pasarlos a Jest con `xargs` (el shell es zsh: una variable `$FILES` sin comillas **no** se separa
+  en palabras y Jest responde "No tests found" aunque haya tests).
+- Backend (`src/backend`): `<lista> | NODE_ENV=test xargs npx jest --runInBand --passWithNoTests --findRelatedTests`
   (`--runInBand`: un solo MongoDB en memoria a la vez).
-- Frontend (`src/frontend`): `npx jest --maxWorkers=2 --passWithNoTests --findRelatedTests <archivos>`.
+- Frontend (`src/frontend`): `<lista> | xargs npx jest --maxWorkers=2 --passWithNoTests --coverage=false --findRelatedTests`
+  (`--coverage=false`: con una parte de los tests no se llega al umbral global de cobertura y Jest
+  sale con código 1 aunque todos los tests pasen).
 - Si no hay archivos de código cambiados en un submódulo, no correr sus tests.
 - **Si falla algún test, no commitear nada** (ni versión, ni tag, ni punteros): frenar y reportar qué
   suites y tests fallaron. No arreglar ni editar tests por cuenta propia.
